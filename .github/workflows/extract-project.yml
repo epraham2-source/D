@@ -1,0 +1,31 @@
+name: Extract Shas Albarari project
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  extract:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: true
+      - name: Extract project archive
+        run: |
+          set -e
+          ARCHIVE="ShasAlbarari_GitHubReady(1).zip"
+          test -f "$ARCHIVE"
+          mkdir -p /tmp/shas-project
+          unzip -o "$ARCHIVE" -d /tmp/shas-project
+          cp -a /tmp/shas-project/. .
+          rm -rf /tmp/shas-project
+          git add -A
+          if git diff --cached --quiet; then
+            echo "No extracted project changes to commit."
+          else
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git commit -m "Extract Shas Albarari Godot project"
+            git push
+          fi
