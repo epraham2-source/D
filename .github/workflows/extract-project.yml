@@ -1,6 +1,9 @@
 name: Extract Shas Albarari project
 on:
   workflow_dispatch:
+  push:
+    paths:
+      - ".github/workflows/extract-project.yml"
 permissions:
   contents: write
 jobs:
