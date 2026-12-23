@@ -10,9 +10,10 @@ jobs:
   extract:
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout repository
+      - name: Checkout main branch
         uses: actions/checkout@v4
         with:
+          ref: main
           persist-credentials: true
       - name: Extract project archive
         run: |
@@ -30,5 +31,5 @@ jobs:
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
             git commit -m "Extract Shas Albarari Godot project"
-            git push
+            git push origin HEAD:main
           fi
